@@ -11,6 +11,7 @@ use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\VerifySpaCsrf;
 use App\Support\Auth\SpaCsrf;
+use App\Support\Domain\DomainManager;
 use App\Support\ErrorLogging\ExceptionRecorder;
 use App\Support\Http\ApiExceptionEnvelope;
 use App\Support\Http\StampApiCors;
@@ -75,6 +76,16 @@ $app = Application::configure(basePath: dirname(__DIR__))
                 ->prefix('api/v1')
                 ->name('api.v1.')
                 ->group(base_path('routes/api/v1.php'));
+
+            // Machine surface: a core hub pushes identity and entitlement into
+            // this install. Outside `api/v1` on purpose — a hub holds a shared
+            // secret, not an SPA marker, a JWT cookie or a CSRF nonce.
+            RateLimiter::for('internal', fn (Request $request) => [
+                Limit::perMinute(300)->by($request->header('X-Core-Hub-Consumer', $request->ip())),
+            ]);
+
+            Route::middleware(['throttle:internal'])
+                ->group(app(DomainManager::class)->coreHubRoutePath());
 
             // Route::middleware('api')
             //     ->prefix('api/v2')
