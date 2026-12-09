@@ -17,6 +17,16 @@ foreach ([
     'DB_CONNECTION' => 'sqlite',
     'DB_DATABASE' => ':memory:',
     'DB_URL' => '',
+    // A developer's `.env` may point this install at a live hub on the Laragon
+    // vhosts. The suite proves the *unconfigured* wiring, so the machine-local
+    // values must not follow it in — a bound client is registered at boot and
+    // flips every "no hub" assertion. Tests that need one set it themselves.
+    'CORE_HUB_URL' => '',
+    'CORE_HUB_CONSUMER' => '',
+    'CORE_HUB_PRODUCT' => '',
+    'CORE_HUB_SECRET' => '',
+    'CORE_HUB_INBOUND_CONSUMER' => '',
+    'CORE_HUB_INBOUND_SECRET' => '',
 ] as $key => $value) {
     putenv("{$key}={$value}");
     $_ENV[$key] = $value;

@@ -6644,16 +6644,16 @@
         },
         {
             "name": "silverspoonmedia/ai",
-            "version": "v1.3.0",
+            "version": "v1.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/silverspoonmedia/ai.git",
-                "reference": "db561a1f8fb4cd8c6fe9c314cb19f51b8c219382"
+                "reference": "26140c1a93370ae00bc6a761600569b482ff064b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/silverspoonmedia/ai/zipball/db561a1f8fb4cd8c6fe9c314cb19f51b8c219382",
-                "reference": "db561a1f8fb4cd8c6fe9c314cb19f51b8c219382",
+                "url": "https://api.github.com/repos/silverspoonmedia/ai/zipball/26140c1a93370ae00bc6a761600569b482ff064b",
+                "reference": "26140c1a93370ae00bc6a761600569b482ff064b",
                 "shasum": ""
             },
             "require": {
@@ -6697,20 +6697,20 @@
                 "source": "https://github.com/silverspoonmedia/ai",
                 "issues": "https://github.com/silverspoonmedia/ai/issues"
             },
-            "time": "2026-11-28T04:37:06+00:00"
+            "time": "2026-11-28T19:35:54+00:00"
         },
         {
             "name": "silverspoonmedia/audit",
-            "version": "v1.3.0",
+            "version": "v1.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/silverspoonmedia/audit.git",
-                "reference": "a4f55a3614b5cb1f427d003e9cab89fd8b824f64"
+                "reference": "076232d1cec5e9ee2590694ca322f162255205f8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/silverspoonmedia/audit/zipball/a4f55a3614b5cb1f427d003e9cab89fd8b824f64",
-                "reference": "a4f55a3614b5cb1f427d003e9cab89fd8b824f64",
+                "url": "https://api.github.com/repos/silverspoonmedia/audit/zipball/076232d1cec5e9ee2590694ca322f162255205f8",
+                "reference": "076232d1cec5e9ee2590694ca322f162255205f8",
                 "shasum": ""
             },
             "require": {
@@ -6754,20 +6754,20 @@
                 "source": "https://github.com/silverspoonmedia/audit",
                 "issues": "https://github.com/silverspoonmedia/audit/issues"
             },
-            "time": "2026-11-28T04:32:19+00:00"
+            "time": "2026-11-28T19:30:47+00:00"
         },
         {
             "name": "silverspoonmedia/billing",
-            "version": "v1.3.0",
+            "version": "v1.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/silverspoonmedia/billing.git",
-                "reference": "23f249918abf60f0f63490c28afeaf68f75be0db"
+                "reference": "9b86d9fafd795fa76482f023918f8dd095465097"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/silverspoonmedia/billing/zipball/23f249918abf60f0f63490c28afeaf68f75be0db",
-                "reference": "23f249918abf60f0f63490c28afeaf68f75be0db",
+                "url": "https://api.github.com/repos/silverspoonmedia/billing/zipball/9b86d9fafd795fa76482f023918f8dd095465097",
+                "reference": "9b86d9fafd795fa76482f023918f8dd095465097",
                 "shasum": ""
             },
             "require": {
@@ -6818,20 +6818,20 @@
                 "source": "https://github.com/silverspoonmedia/billing",
                 "issues": "https://github.com/silverspoonmedia/billing/issues"
             },
-            "time": "2026-11-28T04:34:41+00:00"
+            "time": "2026-11-28T19:33:07+00:00"
         },
         {
             "name": "silverspoonmedia/navigation",
-            "version": "v1.3.0",
+            "version": "v1.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/silverspoonmedia/navigation.git",
-                "reference": "89cd063ac9f406dc08067e743a48759913422011"
+                "reference": "a381257734a2e2a45ebde17c8b1d3f212216fb64"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/silverspoonmedia/navigation/zipball/89cd063ac9f406dc08067e743a48759913422011",
-                "reference": "89cd063ac9f406dc08067e743a48759913422011",
+                "url": "https://api.github.com/repos/silverspoonmedia/navigation/zipball/a381257734a2e2a45ebde17c8b1d3f212216fb64",
+                "reference": "a381257734a2e2a45ebde17c8b1d3f212216fb64",
                 "shasum": ""
             },
             "require": {
@@ -6875,20 +6875,20 @@
                 "source": "https://github.com/silverspoonmedia/navigation",
                 "issues": "https://github.com/silverspoonmedia/navigation/issues"
             },
-            "time": "2026-11-28T04:27:24+00:00"
+            "time": "2026-11-28T19:26:07+00:00"
         },
         {
             "name": "silverspoonmedia/notification",
-            "version": "v1.3.0",
+            "version": "v1.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/silverspoonmedia/notification.git",
-                "reference": "5cb5535f5a181c24c8db5a1aa533278866d136a7"
+                "reference": "5beb1abd99eb67a757632ff9dd15745cc83c4acf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/silverspoonmedia/notification/zipball/5cb5535f5a181c24c8db5a1aa533278866d136a7",
-                "reference": "5cb5535f5a181c24c8db5a1aa533278866d136a7",
+                "url": "https://api.github.com/repos/silverspoonmedia/notification/zipball/5beb1abd99eb67a757632ff9dd15745cc83c4acf",
+                "reference": "5beb1abd99eb67a757632ff9dd15745cc83c4acf",
                 "shasum": ""
             },
             "require": {
@@ -6930,20 +6930,20 @@
                 "source": "https://github.com/silverspoonmedia/notification",
                 "issues": "https://github.com/silverspoonmedia/notification/issues"
             },
-            "time": "2026-11-28T04:29:49+00:00"
+            "time": "2026-11-28T19:28:29+00:00"
         },
         {
             "name": "silverspoonmedia/platform",
-            "version": "v1.3.0",
+            "version": "v1.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/silverspoonmedia/platform.git",
-                "reference": "9119c3d01e346e91a05206238d2b9781eb329215"
+                "reference": "073443c4359424e5d0bf789573bce648020b707e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/silverspoonmedia/platform/zipball/9119c3d01e346e91a05206238d2b9781eb329215",
-                "reference": "9119c3d01e346e91a05206238d2b9781eb329215",
+                "url": "https://api.github.com/repos/silverspoonmedia/platform/zipball/073443c4359424e5d0bf789573bce648020b707e",
+                "reference": "073443c4359424e5d0bf789573bce648020b707e",
                 "shasum": ""
             },
             "require": {
@@ -7013,7 +7013,7 @@
                 "source": "https://github.com/silverspoonmedia/platform",
                 "issues": "https://github.com/silverspoonmedia/platform/issues"
             },
-            "time": "2026-11-28T04:25:01+00:00"
+            "time": "2026-11-28T19:23:44+00:00"
         },
         {
             "name": "spatie/laravel-activitylog",

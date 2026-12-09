@@ -1,5 +1,6 @@
 <?php
 
+use App\Providers\ConsumerHubProvider;
 use App\Providers\KernelServiceProvider;
 
 /*
@@ -21,4 +22,9 @@ use App\Providers\KernelServiceProvider;
 
 return [
     KernelServiceProvider::class,
+
+    // This install's own hub wiring: binds the receiver and, when a hub is
+    // configured, the client. Below the kernel on purpose — it consumes the
+    // kernel registry, it does not replace it.
+    ConsumerHubProvider::class,
 ];

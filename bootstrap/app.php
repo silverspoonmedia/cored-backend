@@ -2,6 +2,7 @@
 
 use App\Console\Commands\Domain\ListDomainsCommand;
 use App\Console\Commands\EncryptionFlushDecryptedCacheCommand;
+use App\Exceptions\BusinessRuleException;
 use App\Http\Kernel;
 use App\Http\Middleware\AuthenticateWithSpaCookie;
 use App\Http\Middleware\OptionalJwtAuthenticate;
@@ -11,7 +12,6 @@ use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\VerifySpaCsrf;
 use App\Support\Auth\SpaCsrf;
-use App\Support\Domain\DomainManager;
 use App\Support\ErrorLogging\ExceptionRecorder;
 use App\Support\Http\ApiExceptionEnvelope;
 use App\Support\Http\StampApiCors;
@@ -81,11 +81,15 @@ $app = Application::configure(basePath: dirname(__DIR__))
             // this install. Outside `api/v1` on purpose — a hub holds a shared
             // secret, not an SPA marker, a JWT cookie or a CSRF nonce.
             RateLimiter::for('internal', fn (Request $request) => [
-                Limit::perMinute(300)->by($request->header('X-Core-Hub-Consumer', $request->ip())),
+                Limit::perMinute(300)->by('core-hub:'.$request->header('X-Core-Hub-Consumer', $request->ip())),
             ]);
 
+            // The kernel ships the transport; this host mounts it. `DomainManager`
+            // stopped publishing a route path for it in v1.3.2, so the mount names
+            // the kernel file directly — still never through `packageApiRoutePaths()`,
+            // whose group carries the browser middleware.
             Route::middleware(['throttle:internal'])
-                ->group(app(DomainManager::class)->coreHubRoutePath());
+                ->group(base_path('vendor/silverspoonmedia/platform/routes/core-hub.php'));
 
             // Route::middleware('api')
             //     ->prefix('api/v2')
