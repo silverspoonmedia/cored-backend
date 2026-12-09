@@ -21,6 +21,7 @@ This repository is the product-free Cored boilerplate: the ten core domains and 
 | Env profiles, secrets, typed quoting, curate | [platform/environment.md](platform/environment.md) · [platform/configuration-policy.md](platform/configuration-policy.md) |
 | Project overview (Cored Backend + Cored Frontend) | [integration/project-overview.md](integration/project-overview.md) |
 | SPA frontend contract | [integration/vue-workers-spa.md](integration/vue-workers-spa.md) (contract changes only) |
+| Core hub + consumer (who owns identity / paid layer) | [integration/core-hub.md](integration/core-hub.md) · deep dive [reference-core-hub.md](integration/reference-core-hub.md) |
 | Auth URI layout | Authenticated SPA under **`/apps/*`** (Vue Router names unprefixed); guest/public at site root; API `/api/v1/*` unchanged — [architecture — Routes](platform/reference-architecture.md#routes) |
 
 ## Platform (kernel / cross-cutting)
@@ -88,6 +89,8 @@ The browser UI lives in the sibling SPA. These are historical only; the live lis
 | [reference-fork-seams.md](integration/reference-fork-seams.md) | Deep dive: the seams a downstream product registers (settings, menu, AI consumers, storage, share URL, SPA feature), their empty states, and the `domain:remove` recipe |
 | [reference-package-seams.md](integration/reference-package-seams.md) | Deep dive: seam inventory a bundled package reads from a product, plus the one-way mirror, release-tag and `KernelServiceProvider` distribution rules |
 | [boilerplate-forks.md](integration/boilerplate-forks.md) | The product-free pair (`cored-backend`, `cored-frontend`): what was removed, how it extends a package, how it takes a later release |
+| [core-hub.md](integration/core-hub.md) | Core hub consumer: receiver binding, inbound config, SPA read with the stale fallback, degradation |
+| [reference-core-hub.md](integration/reference-core-hub.md) | Deep dive: signature bytes, receiver state machine, receiver middleware, test inventory |
 
 ## Archive (not daily reading)
 
