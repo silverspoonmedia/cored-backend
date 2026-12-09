@@ -42,7 +42,7 @@ Route::middleware(['api', 'auth:api'])->group(function (): void {
         try {
             /** @var array{data: array<string, mixed>|null, stale: bool} $answer */
             $answer = $repository->withFallback(
-                static fn (CoreHubClient $client): ?array => $client->entitlement(new IdentityRef($externalId, $product))->toArray(),
+                static fn (CoreHubClient $client): array => $client->entitlement(new IdentityRef($externalId, $product))->toArray(),
                 fn (): ?array => $repository->mirrorEntitlement($externalId, $product)?->toArray(),
             );
         } catch (HubUnreachable) {

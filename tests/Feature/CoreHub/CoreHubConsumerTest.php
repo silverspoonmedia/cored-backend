@@ -2,11 +2,13 @@
 
 namespace Tests\Feature\CoreHub;
 
+use App\Support\CoreHub\Contracts\CoreHubClient;
 use App\Support\CoreHub\Contracts\CoreHubReceiver;
+use App\Support\CoreHub\CoreHubRegistry;
 use App\Support\CoreHub\Entitlement;
 use App\Support\CoreHub\HubSignature;
 use App\Support\CoreHub\IdentitySnapshot;
-use App\Support\CoreHub\CoreHubRegistry;
+use Illuminate\Testing\TestResponse;
 use Tests\Feature\CoreHub\Concerns\FakeCoreHubClient;
 use Tests\TestCase;
 
@@ -105,7 +107,7 @@ class CoreHubConsumerTest extends TestCase
         $path = base_path('vendor/silverspoonmedia/platform/routes/core-hub.php');
 
         $this->assertFileExists($path);
-        $this->assertTrue(interface_exists(\App\Support\CoreHub\Contracts\CoreHubClient::class));
+        $this->assertTrue(interface_exists(CoreHubClient::class));
     }
 
     public function test_the_registry_starts_without_a_client_until_one_binds(): void
@@ -143,7 +145,7 @@ class CoreHubConsumerTest extends TestCase
         return false;
     }
 
-    private function sendSigned(string $path, array $payload): \Illuminate\Testing\TestResponse
+    private function sendSigned(string $path, array $payload): TestResponse
     {
         $body = (string) json_encode($payload);
         $ts = time();

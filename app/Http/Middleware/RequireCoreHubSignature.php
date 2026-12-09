@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Providers\ConsumerHubProvider;
 use App\Support\ApiResponder;
 use App\Support\CoreHub\HubSignature;
 use Closure;
@@ -14,7 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
  * The internal surface (`/internal/v1/*`) is not browser traffic: no SPA marker,
  * no JWT cookie, no CSRF nonce — a machine caller holds a shared secret instead.
  * The secret is looked up per consumer key from `core_hub.inbound.consumers`
- * (the kernel's own shape, which {@see \App\Providers\ConsumerHubProvider}
+ * (the kernel's own shape, which {@see ConsumerHubProvider}
  * publishes from this install's single `CORE_HUB_INBOUND_*` pair), so a payload
  * signed for another consumer is worthless here and the signature covers method,
  * path, timestamp and body hash ({@see HubSignature}).

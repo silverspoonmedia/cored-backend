@@ -5,6 +5,7 @@ namespace App\Support\CoreHub;
 use App\Domain\Identity\Models\User;
 use App\Support\CoreHub\Contracts\CoreHubReceiver;
 use App\Support\CoreHub\Exceptions\HubUnreachable;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Str;
@@ -46,7 +47,7 @@ final class IdentityLocalRepository implements CoreHubReceiver
     /**
      * Resolve one person for one product, hub first and mirror second.
      *
-     * @param  callable(Contracts\CoreHubClient): array<string, mixed>|null  $read
+     * @param  callable(Contracts\CoreHubClient): array<string, mixed>  $read
      * @param  callable(): (array<string, mixed>|null)  $fallback
      * @return array{data: array<string, mixed>|null, stale: bool}
      *
@@ -285,7 +286,7 @@ final class IdentityLocalRepository implements CoreHubReceiver
      * `hub:dispatch` has rows to push on a fresh install; a real consumer that
      * links identity to its own records names one in `core_hub.mirror.table`.
      *
-     * @return class-string<\Illuminate\Database\Eloquent\Model>|null
+     * @return class-string<Model>|null
      */
     private function mirrorTable(): ?string
     {
