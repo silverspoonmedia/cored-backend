@@ -1,0 +1,14 @@
+---
+alwaysApply: false
+---
+
+# Workspace relations
+
+Read the [ownership guide](../../docs/integration/boilerplate-forks.md) before editing. State the owner, affected consumers, authorized checkouts and tests. An affected checkout is not automatically in scope.
+
+- Shared defect: check host overrides first. Fix shared code in `monolith/packages/{slug}`, never in `vendor/` or a release mirror.
+- Host customization: change only the owning application's `app/` or `config/`. Keep product domains out of `cored-backend`.
+- Template change: target `monolith/client-scaffold/`. Never overwrite `consumer-scaffold` or Cored with the template.
+- Upstream host change: review the diff and port only relevant changes. Never automatically sync checkouts or pull upstream into Cored.
+- Package adoption: inspect `composer.json` and `composer.lock` separately in `cored-backend` and `consumer-scaffold`. Test each adopter independently. Do not publish or upgrade as part of an assessment.
+- Hub service changes belong to `core-hub-backend`, outside these three projects. Distinguish the service from its contract and consumer integrations.
