@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 return [
     'view_detail' => 'Lihat',
