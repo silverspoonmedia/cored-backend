@@ -12,7 +12,22 @@ Two private repos — `silverspoonmedia/cored-backend` and `silverspoonmedia/cor
 
 `monolith` and `monolith-vue-workers` keep shipping product code that does not belong in Cored. Each fork tracks its own GitHub repository (`origin/main`). In a backend checkout with `monolith` configured as the fetch-only `upstream`, use `git fetch upstream` and `git diff main upstream/main -- <path>` to review selected host changes. Port only what applies on a work branch. Do not run `git pull upstream main`: `pull.ff=only` rejects divergent histories, not every pull from the wrong remote.
 
-For core updates, select published releases through Composer in each consumer and review its lockfile and tests independently. The separate `consumer-scaffold` checkout and Cored both consume packages; neither updates the other. Compare against `monolith/client-scaffold` as a template rather than copying it over a host or editing `vendor/`.
+## Backend workspace: who owns a change?
+
+`monolith` is both Cored's historical upstream and the source of the shared packages. These are different update paths: port host changes selectively as above; adopt package releases through Composer. `cored-backend` and the separate `consumer-scaffold` application are independent consumers. Neither updates the other.
+
+| Change | Owner | What to verify |
+|---|---|---|
+| Shared core bug | `monolith/packages/{slug}` | Reproduce with a package regression test. `monolith/scripts/publish-packages.ps1` publishes releases to private mirrors; never patch a mirror or `vendor/`. |
+| One application's behavior | That consumer's `app/` or `config/` | Check its overrides and contributors first. Test the affected behavior in that application only. |
+| Defaults for future clients | `monolith/client-scaffold/` | Test the template with `ConsumerScaffoldTest`. Compare existing hosts separately; never overwrite them with the template. |
+| Upstream host improvement for Cored | `cored-backend` | Review the upstream diff, exclude product code and test the port against Cored's installed packages. |
+
+For each consumer adopting a release, compare its `composer.json` constraints and repositories with the versions and source references in its own `composer.lock`. Review the lockfile diff and run the affected integration tests in that checkout. Matching core versions do not imply identical dependencies: `consumer-scaffold` also requires `silverspoonmedia/pdf-tools`.
+
+Core Hub is a separate runtime relationship. `monolith/docs/integration/core-hub.md` defines the contract; `core-hub-backend` runs the service outside this workspace. Neither consumer owns the Hub.
+
+Invoke `@workspace-relations` manually in Cored for cross-project work.
 
 ## How a fork was made
 

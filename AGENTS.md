@@ -2,7 +2,7 @@
 
 **Role:** Laravel 13 backend for a private Cored boilerplate — the ten core domain packages (`silverspoonmedia/{platform,navigation,notification,audit,billing,ai}`), JWT/RBAC, the versioned API (`/api/v1/*`), and minimal server-side `web` routes (OAuth callbacks, payment return). The **sole browser UI** is the sibling `cored-frontend` SPA. The `[frontend]` scope tag here means SPA-facing API/resources/URLs, not Blade views.
 
-This repository is a **fork of `monolith` with both product domains removed** (Microstock first, then Archivd) through `php artisan domain:remove`, with the former `packages/` tree replaced by a consumer install of the released `^1.2` line under `vendor/silverspoonmedia/`, and with the language packs pruned to `en` + `id`. Nothing product-specific should come back here: [docs/integration/boilerplate-forks.md](docs/integration/boilerplate-forks.md) records what left and why.
+This repository is a **fork of `monolith` with both product domains removed** (Microstock first, then Archivd) through `php artisan domain:remove`, with the former `packages/` tree replaced by released packages under `vendor/silverspoonmedia/` (constraints in `composer.json`, resolved versions in `composer.lock`), and with the language packs pruned to `en` + `id`. Nothing product-specific should come back here: [docs/integration/boilerplate-forks.md](docs/integration/boilerplate-forks.md) records what left and why.
 
 ## Workspace split
 
@@ -27,6 +27,7 @@ This repository is a **fork of `monolith` with both product domains removed** (M
 | `context-budget.mdc` *(always-on)* | Choosing a workspace / what to open |
 | `i18n-guardrail.mdc` *(always-on)* | Adding or editing user-facing copy |
 | `working-branch.mdc` *(always-on)* | Before the first edit, or before any commit — protected branch, test evidence, commit approval |
+| `workspace-relations.mdc` | Manual only: `@workspace-relations` for cross-project ownership and release adoption |
 | `architecture.mdc` | `app/**`, `config/domains.php`, `vendor/silverspoonmedia/**` — domain kind/lifecycle/composition, the consumer install, the kernel as `silverspoonmedia/platform`, namespaces, dependency direction |
 | `api-routing.mdc` | `routes/api/**`, `bootstrap/app.php` — global vs versioned layer, `v{N}` loader, route names |
 | `api-resources.mdc` | `vendor/silverspoonmedia/**/src/Http/**`, `routes/api/**` — envelope, list `display_mode`/`actions[]`, standalone-first `/batch`, response minimization |
