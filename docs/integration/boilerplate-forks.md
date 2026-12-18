@@ -6,11 +6,13 @@ Two private repos — `silverspoonmedia/cored-backend` and `silverspoonmedia/cor
 |---|---|---|
 | Repo | `cored-backend` | `cored-frontend` |
 | Forked from | `monolith` | `monolith-vue-workers` |
-| Package source | Six private VCS mirrors, `^1.2` | — |
+| Package source | Six private VCS mirrors; constraints in `composer.json`, releases in `composer.lock` | — |
 | Registry | Ten core domains, all `package` | `src/features/registry.ts`: `features: FeatureModule[] = []` |
 | Brand | `APP_NAME=Cored` | `index.html` title, `APP_NAME`/`SITE_NAME`, sidebar mark |
 
-`monolith` and `monolith-vue-workers` stay the **living line** — they keep the products and keep shipping. The forks are pulled forward by hand (`composer update silverspoonmedia/*`, `git pull` from upstream); nothing mirrors them.
+`monolith` and `monolith-vue-workers` keep shipping product code that does not belong in Cored. Each fork tracks its own GitHub repository (`origin/main`). In a backend checkout with `monolith` configured as the fetch-only `upstream`, use `git fetch upstream` and `git diff main upstream/main -- <path>` to review selected host changes. Port only what applies on a work branch. Do not run `git pull upstream main`: `pull.ff=only` rejects divergent histories, not every pull from the wrong remote.
+
+For core updates, select published releases through Composer in each consumer and review its lockfile and tests independently. The separate `consumer-scaffold` checkout and Cored both consume packages; neither updates the other. Compare against `monolith/client-scaffold` as a template rather than copying it over a host or editing `vendor/`.
 
 ## How a fork was made
 
