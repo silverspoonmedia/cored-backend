@@ -131,7 +131,6 @@ for the contributor contract.
 | Payment gateways | `payment-gateways.*` (CRUD) |
 | Currencies | `currencies.*` |
 | Notification audiences | `notification-audiences.*` |
-| Archivd blocklist | `archivd.blocklist.*` |
 | AI connections | `ai.connections.*` (Tier C — see [domains/ai](../domains/ai/README.md)) |
 
 Payment routing fees: YAML → `payments:sync-routing-policy` (partial UI toggle on channels).
@@ -144,13 +143,13 @@ Payment routing fees: YAML → `payments:sync-routing-policy` (partial UI toggle
 php artisan db:seed --class=SettingsSeeder
 ```
 
-**Local profile only** (`APP_ENV=local`): `DatabaseSeeder` also runs `LocalSettingsSeeder`, which `upsertMany`s dev overrides from [`config/settings-local.php`](../../config/settings-local.php) (e.g. generous daily free, realtime notifications, local Open WebUI model aliases for the Microstock stages). Re-seeding local refreshes those values; staging/production never run this seeder. Full override inventory: [reference-configuration-policy.md — Local profile overrides](reference-configuration-policy.md#local-profile-overrides).
+**Local profile only** (`APP_ENV=local`): `DatabaseSeeder` also runs `LocalSettingsSeeder`, which `upsertMany`s dev overrides from [`config/settings-local.php`](../../config/settings-local.php) (currently `platform.notifications.delivery` → `realtime`). Re-seeding local refreshes those values; staging/production never run this seeder. Full override inventory: [reference-configuration-policy.md — Local profile overrides](reference-configuration-policy.md#local-profile-overrides).
 
 ```bash
 php artisan db:seed --class=LocalSettingsSeeder   # local only; upserts dev pack
 ```
 
-**Local profile only** (`APP_ENV=local`): `DatabaseSeeder` also ends with `AiConnectionSeeder`, which upserts `ai_connections` rows (Tier C) from the gitignored `database/seeders/data/ai-connections.local.php`, probes each new row, binds the consumer slug settings (`microstock.ai.vision.connection`, `microstock.ai.thinking.connection`) and promotes the flagged entry to default. It runs last because it needs the seeded users for `created_by` and `LocalSettingsSeeder`'s model aliases for `test_model`. `php artisan db:seed` on a fresh local checkout is therefore enough once the data file is filled in — see [domains/ai/README.md — Local seeding](../domains/ai/reference.md#local-seeding--wiring).
+**Local profile only** (`APP_ENV=local`): `DatabaseSeeder` also ends with `AiConnectionSeeder`, which upserts `ai_connections` rows (Tier C) from the gitignored `database/seeders/data/ai-connections.local.php`, probes each new row, binds any consumer slug settings listed in the data file, and promotes the flagged entry to default. It runs last because it needs the seeded users for `created_by`. `php artisan db:seed` on a fresh local checkout is therefore enough once the data file is filled in — see [domains/ai/README.md — Local seeding](../domains/ai/reference.md#local-seeding--wiring).
 
 Cache is rebuilt automatically after seeding. See [configuration-policy.md](configuration-policy.md) for tier rules and cache contract.
 

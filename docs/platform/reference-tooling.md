@@ -50,14 +50,14 @@ The job is the slow half of the workflow (the `locale` job is seconds). That is 
 
 | Source | Result |
 |---|---|
-| Local `php artisan test`, siblings present (re-measured 2026-11-28) | `"tests":77, "passed":77, "assertions":716, "skipped":0, "risky":0` (~1 min) |
+| Local `php artisan test --compact`, siblings present (re-measured 2026-12-19) | `"tests":92, "passed":92, "assertions":775` (~13 s) |
 | `backend` CI job, sibling-free | same total; the cross-repo cases in `LocaleGuardTest` ×4 and `Docs*Test` ×3 report as skipped instead of reading the sibling |
 
 Both are green: `failed: 0` is the contract. There is no `skipped: 1` OCI row here — the live-cloud integration test lives in the kernel's own suite, which runs in the `silverspoonmedia/platform` mirror, not in this install.
 
-**Why the fork total is `77` and not the living line's four-figure corpus.** The packaged core domains' suites (`packages/*/tests` in the source repo, one `Package:{slug}` suite each) are not wired here and cannot be: `tests/` is `export-ignore`d from every tag, so `vendor/silverspoonmedia/*/tests/` does not exist and this `phpunit.xml` lists only host suites. There is also no product domain, so `tests/Domain/**` is empty. What remains is real coverage of *this* checkout: `KernelBootTest` (the kernel and every package provider boot, registry resolves, routes mount), `DomainRegistryTest`, `RemoveLocaleCommandTest`, the six localization guards and the five documentation guards. A package's own suite runs from a clone of its mirror (`composer install && composer test`); the living line's `standalone-packages` job proves that path.
+**Why the fork total is `92` and not the living line's four-figure corpus.** The packaged core domains' suites (`packages/*/tests` in the source repo, one `Package:{slug}` suite each) are not wired here and cannot be: `tests/` is `export-ignore`d from every tag, so `vendor/silverspoonmedia/*/tests/` does not exist and this `phpunit.xml` lists only host suites. There is also no product domain, so `tests/Domain/**` is empty. What remains is real coverage of *this* checkout: `KernelBootTest` (the kernel and every package provider boot, registry resolves, routes mount), `DomainRegistryTest`, `RemoveLocaleCommandTest`, the six localization guards and the five documentation guards. A package's own suite runs from a clone of its mirror (`composer install && composer test`); the living line's `standalone-packages` job proves that path.
 
-`assertions: 716` tracks the same thing relative to this corpus — a config file added or removed moves it without moving `tests`. Re-measure both numbers whenever a suite is added, a guard is added, or a `config/*.php` file appears or disappears; a stale total here reads as a corpus failure in the next session that touches it. The living line's own history (and the unexplained assertion drop it went through) is its archive's business, not this page's.
+`assertions: 775` tracks the same thing relative to this corpus — a config file added or removed moves it without moving `tests`. Re-measure both numbers whenever a suite is added, a guard is added, or a `config/*.php` file appears or disappears; a stale total here reads as a corpus failure in the next session that touches it. The living line's own history (and the unexplained assertion drop it went through) is its archive's business, not this page's.
 
 | Count | Source | Why it is expected |
 |---|---|---|

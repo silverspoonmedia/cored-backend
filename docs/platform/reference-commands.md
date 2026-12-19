@@ -8,11 +8,11 @@ Full index of the **project-specific** command surface (beyond Laravel/package d
 |---------|---------|---------|
 | `env:install` | Create `.env` from a profile template (local/staging/production) and generate secrets | [environment.md](environment.md) |
 | `env:switch` | Switch active `.env` between profiles without losing per-profile config | [environment.md](environment.md) |
-| `env:curate` | Reformat `.env` to the active profile template layout, preserving values + typed quoting (`--dry-run`, `--sync-snapshot`) | [environment.md](environment.md); trigger: `curate the env` |
-| `env:backup:create` | Create a pending transactional backup of `.env` without mutating files | [environment.md](environment.md) |
-| `env:restore` | Restore or manage pending transactional env backups | [environment.md](environment.md) |
+| `env:curate` | Append missing template keys; existing bytes untouched (`--dry-run`, `--layout`, `--sync-snapshot [--replace-snapshot]`) | [environment.md](environment.md); trigger: `curate the env` |
+| `env:backup:create` | Create a pending transactional backup of `.env` (optionally `--include-snapshot`) without mutating files | [environment.md](environment.md) |
+| `env:restore` | Restore or manage pending transactional env backups (`--list`, `--reconcile` for legacy, `--discard`) | [environment.md](environment.md) |
 | `env:encrypt` / `env:decrypt` | Laravel-native env encryption | — |
-| `key:generate` | Set `APP_KEY` (overridden wrapper — transactional backup first) | [environment.md](environment.md) |
+| `key:generate` | Set `APP_KEY` (overridden wrapper — writer lock + transactional backup; `--force` rotates and retains old key in `APP_PREVIOUS_KEYS`) | [environment.md](environment.md) |
 | `config:verify-secrets` | Verify critical secrets are present and not template placeholders | [environment.md](environment.md) |
 | `config:rebuild` | Clear + verify secrets from `.env` + cache config + verify the baked cache | [environment.md](environment.md) |
 | `config:cache` / `config:clear` | Standard config cache lifecycle | — |
@@ -89,7 +89,7 @@ Domain data caches are forever + rebuild-on-miss + invalidate-on-change — [cac
 |---------|---------|---------|
 | `errorlog:clean` | Delete persistent error log groups older than the retention window | [domains/error-log/README.md](../domains/error-log/README.md) |
 | `activitylog:clean` | Prune old Spatie activity log rows | [domains/activity-log/README.md](../domains/activity-log/README.md) |
-| `jwt:secret` | Generate the JWT HS256 signing secret | [domains/identity/README.md](../domains/identity/README.md) |
+| `jwt:secret` | Generate the JWT HS256 signing secret (standalone is not mutation-guarded and writes unquoted values — prefer `env:install` or guarded profile seeding) | [domains/identity/README.md](../domains/identity/README.md) |
 | `auth:clear-resets` | Expire password-reset tokens | — |
 
 ## Scheduling

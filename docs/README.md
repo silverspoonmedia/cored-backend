@@ -18,7 +18,7 @@ This repository is the product-free Cored boilerplate: the ten core domains and 
 | IDE workspace | [Monolith-Backend.code-workspace](../Monolith-Backend.code-workspace) (this repo + `docs`) · sibling `cored-frontend/Cored-Frontend.code-workspace` · [Monolith-Fullstack.code-workspace](../Monolith-Fullstack.code-workspace) for contract work; all of them load the `docs` repo as a peer root |
 | Domain layout, `domain:*`, namespaces, Composer consumer install | [platform/architecture.md](platform/architecture.md) · [integration/core-packages.md](integration/core-packages.md) |
 | Removing a product domain (ordered procedure) | [.cursor/skills/domain-remove/SKILL.md](../.cursor/skills/domain-remove/SKILL.md) |
-| Env profiles, secrets, typed quoting, curate | [platform/environment.md](platform/environment.md) · [platform/configuration-policy.md](platform/configuration-policy.md) |
+| Env profiles, secrets, guarded writes, additive curation | [platform/environment.md](platform/environment.md) · [platform/configuration-policy.md](platform/configuration-policy.md) |
 | Project overview (Cored Backend + Cored Frontend) | [integration/project-overview.md](integration/project-overview.md) |
 | SPA frontend contract | [integration/vue-workers-spa.md](integration/vue-workers-spa.md) (contract changes only) |
 | Core hub + consumer (who owns identity / paid layer) | [integration/core-hub.md](integration/core-hub.md) · deep dive [reference-core-hub.md](integration/reference-core-hub.md) |
@@ -37,7 +37,7 @@ This repository is the product-free Cored boilerplate: the ten core domains and 
 | [crud.md](platform/crud.md) | Repository pattern, layers, checklist |
 | [list-display-modes.md](platform/list-display-modes.md) | `display_mode=query` list contract, `actions[]`, `/api/v1/lookups/*` |
 | [identifiers.md](platform/identifiers.md) | UUID v7 primary keys |
-| [environment.md](platform/environment.md) | `.env` profiles, typed quoting, `env:curate`, PHP 8.4 requirement |
+| [environment.md](platform/environment.md) | `.env` profiles, guarded writes, additive `env:curate`, PHP 8.4 requirement |
 | [configuration-policy.md](platform/configuration-policy.md) | Env vs DB tiers, Tier B settings cache contract |
 | [cache-policy.md](platform/cache-policy.md) | Forever cache + explicit invalidation; key inventory |
 | [api-aggregation.md](platform/api-aggregation.md) | Aggregation rules: standalone-first, backend fan-in via `/batch` |
