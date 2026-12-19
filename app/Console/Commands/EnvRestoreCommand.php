@@ -13,6 +13,7 @@ class EnvRestoreCommand extends Command
     protected $signature = 'env:restore
         {id? : Pending backup id (default: latest)}
         {--list : List pending backups}
+        {--reconcile : Restore a legacy backup after reviewing its metadata}
         {--discard : Delete pending backup without restoring files}';
 
     protected $description = 'Restore or manage pending transactional env backups';
@@ -24,6 +25,17 @@ class EnvRestoreCommand extends Command
     }
 
     public function handle(): int
+    {
+        try {
+            return $this->backups->locked(fn () => $this->manage());
+        } catch (\Throwable) {
+            $this->error('Recovery not verified. Keep backups and reconcile profile state.');
+
+            return self::FAILURE;
+        }
+    }
+
+    private function manage(): int
     {
         if ($this->option('list')) {
             return $this->displayList();
@@ -44,7 +56,7 @@ class EnvRestoreCommand extends Command
             return self::SUCCESS;
         }
 
-        $this->backups->rollback($pending);
+        $this->backups->rollback($pending, (bool) $this->option('reconcile'));
         $this->info("Restored files from pending backup [{$pending->id}] ({$pending->operation}).");
         $this->line('Backup kept at: '.$pending->directory);
         $this->line('Run `php artisan env:restore --discard` when you no longer need this backup.');

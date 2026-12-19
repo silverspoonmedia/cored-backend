@@ -4,7 +4,6 @@ namespace App\Console\Commands;
 
 use App\Support\EnvironmentProfileManager;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\File;
 use InvalidArgumentException;
 use Symfony\Component\Console\Attribute\AsCommand;
 
@@ -30,25 +29,23 @@ class EnvSwitchCommand extends Command
 
     public function handle(): int
     {
-        if ($this->option('list')) {
-            return $this->displayList();
-        }
-
-        $profile = $this->argument('profile');
-
-        if ($profile === null) {
-            return $this->displayStatus();
-        }
-
-        $profile = strtolower(trim((string) $profile));
-
         try {
+            if ($this->option('list')) {
+                return $this->displayList();
+            }
+
+            $profile = $this->argument('profile');
+            if ($profile === null) {
+                return $this->displayStatus();
+            }
+
+            $profile = strtolower(trim((string) $profile));
             $result = $this->profiles->activateProfile(
                 $profile,
                 (bool) $this->option('force-past-backup'),
             );
-        } catch (InvalidArgumentException|\RuntimeException $exception) {
-            $this->error($exception->getMessage());
+        } catch (InvalidArgumentException|\RuntimeException) {
+            $this->error('Profile operation failed. Check the profile, APP_ENV, marker, snapshots, file access and pending backups.');
 
             return self::FAILURE;
         }
@@ -79,8 +76,9 @@ class EnvSwitchCommand extends Command
 
     private function displayStatus(): int
     {
-        $active = $this->profiles->activeProfile() ?? 'unknown';
-        $envExists = File::exists($this->profiles->envPath());
+        $status = $this->profiles->activeStatus();
+        $active = $status['profile'] ?? 'unknown';
+        $envExists = $status['present'];
 
         $this->line("Active profile: <info>{$active}</info>");
         $this->line('Active .env: '.($envExists ? 'present' : 'missing'));

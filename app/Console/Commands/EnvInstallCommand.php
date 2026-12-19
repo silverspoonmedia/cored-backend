@@ -4,23 +4,16 @@ namespace App\Console\Commands;
 
 use App\Support\EnvironmentProfileManager;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\File;
 use InvalidArgumentException;
+use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 
-/**
- * Scaffold `.env` from a committed profile template (local, staging, production).
- *
- * Laravel loads a single `.env` at boot — this command copies the right
- * `.env.{profile}.example` into `.env`, seeds a profile snapshot, and
- * generates secrets when they are empty. See docs/platform/environment.md.
- */
 #[AsCommand(name: 'env:install')]
 class EnvInstallCommand extends Command
 {
     protected $signature = 'env:install
         {profile : Profile to install: local, staging, or production}
-        {--force : Overwrite an existing .env file}
+        {--force : Reset existing .env and target snapshot, retaining a backup}
         {--force-past-backup : Proceed even if a pending backup exists}';
 
     protected $description = 'Create .env from a profile template (local, staging, or production) and generate secrets';
@@ -34,46 +27,29 @@ class EnvInstallCommand extends Command
     public function handle(): int
     {
         $profile = strtolower(trim((string) $this->argument('profile')));
-
         if (! $this->profiles->isValidProfile($profile)) {
-            $this->error('Invalid profile ['.$profile.']. Choose: '.implode(', ', $this->profiles->profiles()).'.');
+            $this->error('Invalid profile. Choose: '.implode(', ', $this->profiles->profiles()).'.');
 
             return self::FAILURE;
         }
 
-        if (! File::exists($this->profiles->templatePath($profile))) {
-            $this->error('Profile template not found: .env.'.$profile.'.example');
+        $force = (bool) $this->option('force');
+        if ($force && ! $this->option('no-interaction')
+            && ! $this->confirm('Reset .env and the target snapshot, replacing existing secrets and retaining a backup?')) {
+            $this->warn('Install cancelled.');
 
             return self::FAILURE;
-        }
-
-        if (File::exists($this->profiles->envPath()) && ! $this->option('force')) {
-            $this->error('.env already exists. Use --force to overwrite.');
-
-            return self::FAILURE;
-        }
-
-        if ($this->option('force') && File::exists($this->profiles->envPath()) && ! $this->option('no-interaction')) {
-            if (! $this->confirm('This will overwrite .env and the profile snapshot (a backup is created first). Continue?')) {
-                $this->warn('Install cancelled.');
-
-                return self::FAILURE;
-            }
         }
 
         try {
-            $warnings = $this->profiles->installFromTemplate(
-                $profile,
-                (bool) $this->option('force-past-backup'),
-            );
-        } catch (InvalidArgumentException|\RuntimeException $exception) {
-            $this->error($exception->getMessage());
+            $this->profiles->installFromTemplate($profile, (bool) $this->option('force-past-backup'), $force);
+        } catch (InvalidArgumentException|RuntimeException) {
+            $this->error('Install failed. Check APP_ENV, marker, template, snapshot, file access and pending backups.');
+            if (! $force) {
+                $this->line('Use env:switch to activate an existing profile. Use --force only for an intentional reset.');
+            }
 
             return self::FAILURE;
-        }
-
-        foreach ($warnings as $warning) {
-            $this->warn($warning);
         }
 
         $this->info('Copied .env.'.$profile.'.example → .env');

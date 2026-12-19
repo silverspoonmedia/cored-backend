@@ -49,7 +49,7 @@
         "silverspoonmedia/billing": "^1.3",
         "silverspoonmedia/navigation": "^1.3",
         "silverspoonmedia/notification": "^1.3",
-        "silverspoonmedia/platform": "^1.3",
+        "silverspoonmedia/platform": "^1.3.3",
         "spatie/laravel-permission": "^8.0",
         "spatie/laravel-translatable": "^6.14",
         "symfony/yaml": "^8.1"
@@ -97,7 +97,7 @@
     "scripts": {
         "setup": [
             "composer install",
-            "@php -r \"if (!file_exists('.env')) { passthru(PHP_BINARY.' artisan env:install local'); }\"",
+            "@initialize-environment",
             "@php artisan migrate --force"
         ],
         "dev": [
@@ -128,10 +128,11 @@
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
             "@php artisan lang:update --ansi"
         ],
-        "post-root-package-install": [
-            "@php -r \"if (!file_exists('.env')) { passthru(PHP_BINARY.' artisan env:install local'); }\""
+        "initialize-environment": [
+            "@php -r \"if (!file_exists('.env')) { require 'vendor/autoload.php'; exit((require 'bootstrap/app.php')->handleCommand(new Symfony\\Component\\Console\\Input\\StringInput('env:install local'))); }\""
         ],
         "post-create-project-cmd": [
+            "@initialize-environment",
             "@php artisan migrate --graceful --ansi"
         ],
         "pre-package-uninstall": [
