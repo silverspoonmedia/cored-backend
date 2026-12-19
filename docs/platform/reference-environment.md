@@ -81,12 +81,31 @@ If a pending backup exists, further env mutations are blocked until you run `env
 
 `env:install --force` prompts for confirmation (unless `--no-interaction`) and always creates a backup when `.env` already exists.
 
+### Integrity contract (2026-12 hardening)
+
+- **Single writer lock.** Every mutation (install, switch, curate, key rotation, backup, restore, discard) runs under one exclusive `flock` on `storage/framework/env-backups/writer.lock`. A second process is rejected while the lock is held.
+- **Journal before mutation.** Each transaction records `meta.json` (version 2) with per-target SHA-256 and presence flags. Absent files are recorded so rollback removes files that did not exist before.
+- **Verified writes.** Files are staged as `.env-txn-*` in the target directory, flushed, verified, and renamed over the target. The target is never deleted first.
+- **External change detection.** A file changed outside the transaction stops the operation; rollback refuses to overwrite it and the backup is kept.
+- **Curate is additive by default.** `env:curate` appends missing template keys and never rewrites existing bytes. Reordering requires `--layout`, which refuses (`UNSAFE_LAYOUT`) if comments, extra keys, values, or `${VAR}` dependencies would change.
+- **Dry run shows names and line numbers only.** `env:curate --dry-run` prints `+ KEY (line N)` and `~ KEY (line N)` and writes nothing.
+- **Snapshot divergence.** `--sync-snapshot` refuses a divergent snapshot (`SNAPSHOT_CONFLICT`); overwrite requires `--replace-snapshot`.
+- **Pending journal blocks mutations.** `--force-past-backup` cannot bypass a non-`manual` transaction or a profile conflict.
+
+### Legacy backups and reconciliation
+
+Backups without version-2 metadata (`state: legacy`) are listed by `env:restore --list` but are restored only with `php artisan env:restore <id> --reconcile`, after reviewing the ID, operation and file count. Do not print file contents. Restore aligns `.env.profile` with `APP_ENV`, then `env:restore <id> --discard` once verified.
+
+Content lost before this hardening cannot be recovered unless a valid backup or snapshot (`.env.{local,staging,production}`) still exists. Check those and pending journals before assuming loss is permanent.
+
 ### Curate layout
 
 ```bash
-php artisan env:curate --dry-run      # preview keys added / orphans
-php artisan env:curate                # apply layout from .env.{profile}.example
-php artisan env:curate --sync-snapshot
+php artisan env:curate --dry-run      # preview keys added / orphans (names and line numbers only)
+php artisan env:curate                # append missing template keys; existing bytes untouched
+php artisan env:curate --layout       # explicit reorder; refused if it would change anything
+php artisan env:curate --sync-snapshot                        # refuses a divergent snapshot
+php artisan env:curate --sync-snapshot --replace-snapshot     # explicit overwrite
 ```
 
 Layout source: **active profile template** (`.env.profile` → `.env.{profile}.example`). Existing **semantic** values are kept; assignment formatting is **normalized** to catalog types (strings always double-quoted; bool/int/null unquoted). Missing template keys get template defaults (also normalized); keys only in `.env` are appended under `Extra keys (not in template)`.

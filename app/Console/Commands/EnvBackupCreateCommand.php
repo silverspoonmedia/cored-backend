@@ -25,6 +25,17 @@ class EnvBackupCreateCommand extends Command
 
     public function handle(): int
     {
+        try {
+            return $this->backups->locked(fn () => $this->capture());
+        } catch (\Throwable) {
+            $this->error('Cannot create a verified backup. Check profile and journal state.');
+
+            return self::FAILURE;
+        }
+    }
+
+    private function capture(): int
+    {
         if ($this->backups->hasPending()) {
             $pending = $this->backups->latestPending();
             $this->error('A pending env backup already exists ['.$pending->id.'].');
@@ -39,10 +50,12 @@ class EnvBackupCreateCommand extends Command
             $paths[$this->profiles->envPath()] = '.env';
         }
 
+        $profile = $this->profiles->activeProfile();
+        if ($paths !== []) {
+            $paths[$this->profiles->markerPath()] = '.env.profile';
+        }
         if ($this->option('include-snapshot')) {
-            $profile = $this->profiles->activeProfile();
-
-            if ($profile !== null && $this->profiles->snapshotExists($profile)) {
+            if ($profile !== null && ($paths !== [] || $this->profiles->snapshotExists($profile))) {
                 $paths[$this->profiles->profilePath($profile)] = '.env.'.$profile;
             }
         }
