@@ -1,15 +1,15 @@
 # Building a client project
 
-A project on the Silverspoon core installs the packages with Composer and keeps only its host directories. The kernel arrives through `vendor/silverspoonmedia/platform` — never a copied `core/`. `client-scaffold/` is the template: copy it, install, run. This repo is one such project already built: it has the six VCS repositories, the nine host PSR-4 prefixes and the consumer registry.
+A project on the Silverspoon core installs the packages with Composer and keeps only its host directories. The kernel arrives through `vendor/silverspoonmedia/platform` — never a copied `core/`. Use `monolith/client-scaffold/` for new projects. Cored's older `client-scaffold/` snapshot lacks the guarded bootstrap. This repo is one such project already built: it has the six VCS repositories, the nine host PSR-4 prefixes and the consumer registry.
 
 | Mode | When | `repositories` |
 |------|------|----------------|
-| **VCS tag** | A real project, no access to the source repo — the normal case | Six `{"type": "vcs", "url": "https://github.com/silverspoonmedia/{slug}.git"}` entries + `"silverspoonmedia/{slug}": "^1.2"` |
+| **VCS tag** | A real project, no access to the source repo — the normal case | Six `{"type": "vcs", "url": "https://github.com/silverspoonmedia/{slug}.git"}` entries + `"silverspoonmedia/{slug}": "^1.3"` |
 | **path** | A dev sandbox consuming a local checkout's install (a fork has no `packages/`) | `{"type": "path", "url": "../cored-backend/vendor/silverspoonmedia/*", "options": {"symlink": true}}` |
 
 Both install the same code; only Composer's source differs. `DomainManager` resolves the install directory, so registry paths follow the mode and nothing else does. **The mirrors are private** — `composer config --global github-oauth.github.com <token>` once.
 
-The current release line is **`v1.2.1`**; a consumer's caret range is `^1.2`. `ConsumerScaffoldTest::test_the_scaffold_requires_the_same_caret_line_as_the_root()` fails when the template lags the root, and `scripts/run-vcs-consumer-check.php` proves a real install resolves the tag.
+The current release line is **`v1.3`**; a consumer's caret range is `^1.3` (`silverspoonmedia/platform: ^1.3.3` where the guarded environment writer is required). `ConsumerScaffoldTest::test_the_scaffold_requires_the_same_caret_line_as_the_root()` fails when the template lags the root, and `scripts/run-vcs-consumer-check.php` proves a real install resolves the tag. In `consumer-scaffold` and the upstream template (both declare `^1.3`), `post-create-project-cmd` and `composer run setup` also run `scripts/initialize-environment.php` before migrating: it takes the shared writer lock, refuses a pending journal, fills an empty `APP_KEY` without touching other assignments, is idempotent when `.env` already has a key, and **fails closed** (exit 1) when `silverspoonmedia/platform` lacks `EnvironmentMutationGuard::locked()` (`^1.3.3`), a template key would be reused, or a pending journal blocks the write.
 
 ## The registry is the contract
 
@@ -83,7 +83,7 @@ php artisan route:list --path=api/v1
 php artisan migrate --force
 ```
 
-`php -d memory_limit=1G scripts/run-consumer-scaffold-check.php` (source repo) runs that sequence on a temp copy of `client-scaffold` (path repositories, plus the scaffold's own `tests/`, which need the copy's `vendor/`), checks `encryption:flush-decrypted-cache` exits non-zero without a context, and asserts one real `POST /api/v1/auth/login` answers 422 with a translated sentence. The path-rewriting scaffold run cannot catch a lagging mirror, which is what `scripts/run-vcs-consumer-check.php` is for: with a GitHub token it installs from the six VCS mirrors and asserts the lock (`^1.2`, currently `v1.2.1`), the registry, the URIs, that 422, and the extension seams (two colliding contributors, an `ai.consumers` row, a host `UserPresenter` override).
+`php -d memory_limit=1G scripts/run-consumer-scaffold-check.php` (source repo) runs that sequence on a temp copy of `client-scaffold` (path repositories, plus the scaffold's own `tests/`, which need the copy's `vendor/`), checks `encryption:flush-decrypted-cache` exits non-zero without a context, and asserts one real `POST /api/v1/auth/login` answers 422 with a translated sentence. The path-rewriting scaffold run cannot catch a lagging mirror, which is what `scripts/run-vcs-consumer-check.php` is for: with a GitHub token it installs from the six VCS mirrors and checks the resolved tags against `VCS_CONSUMER_RELEASE` (verify the upstream script targets `v1.3.x` first), the registry, the URIs, that 422, and the extension seams (two colliding contributors, an `ai.consumers` row, a host `UserPresenter` override).
 
 ## What is retired
 

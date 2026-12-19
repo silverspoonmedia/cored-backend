@@ -8,7 +8,7 @@ Detail behind [configuration-policy.md](configuration-policy.md): the tier table
 |------|---------|----------|--------------|
 | **A — env only** | `.env` + `config/*.php` `env()` bindings | `APP_KEY`, `JWT_SECRET`, `DB_*`, `REDIS_*`, `OCI_*`, mail/broadcast secrets, S3/upload-proxy credentials, payment gateway keys | `config()` at bootstrap only |
 | **B — DB plaintext** | `system_settings` via Settings UI | JWT TTLs, upload limits, notification delivery, claim TTLs, timezone knobs, AI consumer knobs (model / timeouts / max_tokens / connection slug) | `setting()` / `setting_config()` → **cached snapshot** |
-| **C — DB envelope** | Dedicated credential tables | AI connections (`ai_connections`), marketplace FTP (`microstock_marketplace_credentials`) | Model cast → `EnvelopeEncryptionService` |
+| **C — DB envelope** | Dedicated credential tables | AI connections (`ai_connections`) | Model cast → `EnvelopeEncryptionService` |
 
 **Never** put Tier B values in `.env`. **Never** put Tier C secrets in `.env` or `system_settings`.
 
@@ -37,7 +37,7 @@ Rules:
 
 Fallback when a registry key has no DB row yet (pre-seed): `config()` **PHP literal** default from the owning config file — not `env()`.
 
-Parent array reads via `setting_config('microstock.ai.vision')` (and similar) overlay any registered descendant leaf overrides onto the config array so mixed Tier A secrets + Tier B knobs stay coherent without `config()->set()`.
+Parent array reads via `setting_config('{group}.{feature}')` overlay any registered descendant leaf overrides onto the config array so mixed Tier A secrets + Tier B knobs stay coherent without `config()->set()`.
 
 ## Tier A inventory
 
@@ -45,9 +45,9 @@ See [reference-settings.md — Tier A](reference-settings.md#tier-a--env--artisa
 
 ## Tier C pattern
 
-Envelope encryption for product-domain secrets follows `EnvelopeEncryptionService` + `EnvelopeEncryptedArray` cast. Reference: [envelope-encryption.md](envelope-encryption.md), Microstock `MarketplaceCredential`, core Ai [`ai_connections`](../domains/ai/README.md).
+Envelope encryption for product-domain secrets follows `EnvelopeEncryptionService` + `EnvelopeEncryptedArray` cast. Reference: [envelope-encryption.md](envelope-encryption.md), core AI [`ai_connections`](../domains/ai/README.md).
 
-**AI transport is Tier C, not Tier A.** Endpoints + API keys live in `ai_connections` (managed at Administration → AI connections, per-consumer binding by slug). A consumer's non-secret knobs (model, timeout, max_tokens, min confidence) stay Tier B. `MICROSTOCK_AI_*` env keys are gone; `php artisan ai:import-legacy-env` performs the one-time import.
+**AI transport is Tier C, not Tier A.** Endpoints + API keys live in `ai_connections` (managed at Administration → AI connections, per-consumer binding by slug). A consumer's non-secret knobs (model, timeout, max_tokens, min confidence) stay Tier B. Legacy product AI env keys are gone; `php artisan ai:import-legacy-env` performs the one-time import.
 
 Payment gateway **signing secrets** remain Tier A env today (CRUD manages metadata only).
 
@@ -76,7 +76,7 @@ Tier C secrets (AI endpoints + API keys) have no `.env` home by design — they 
 | Command | `php artisan db:seed --class=AiConnectionSeeder` (also runs last in local `DatabaseSeeder`) |
 | Never in git | the data file. Secrets reach the repo only via the encrypted `secret_payload` column |
 
-This is the one sanctioned exception to "secrets never on disk": the file is local-only and gitignored precisely so a real key cannot be committed. Never mirror these values into `.env`, `config/*.php`, or docs — that is exactly how `.env.pre-archivd-backup` leaked. Detail: [domains/ai/README.md — Local seeding](../domains/ai/reference.md#local-seeding--wiring).
+This is the one sanctioned exception to "secrets never on disk": the file is local-only and gitignored precisely so a real key cannot be committed. Never mirror these values into `.env`, `config/*.php`, or docs. Detail: [domains/ai/README.md — Local seeding](../domains/ai/reference.md#local-seeding--wiring).
 
 ### Current local override inventory
 
@@ -84,17 +84,7 @@ Mirrors [`config/settings-local.php`](../../config/settings-local.php) — updat
 
 | Registry key | Local override | Purpose |
 |--------------|----------------|---------|
-| `microstock.daily_free.enabled` | `true` | Dev daily free on |
-| `microstock.daily_free.limit_per_user` | `1_000_000` | Generous local limit |
 | `platform.notifications.delivery` | `realtime` | Bell without polling |
-| `archivd.download_vault.enabled` | `true` | Vault download path in hybrid proxy |
-| `microstock.ai.http_retries` | `1` | Faster AI failure in dev |
-| `microstock.ai.vision.model` | `internal.sspn_vision` | Local Open WebUI vision alias (catalogue: `php scripts/ai/list_models.php` / `probe_models.php`) |
-| `microstock.ai.vision.free_model` | `''` | Inherits paid — no separate local free alias |
-| `microstock.ai.vision.timeout` | `300` | Shorter local vision HTTP timeout |
-| `microstock.ai.thinking.model` | `internal.sspn_thinking` | Local Open WebUI thinking alias |
-| `microstock.ai.thinking.free_model` | `''` | Inherits paid — no separate local free alias |
-| `microstock.ai.thinking.timeout` | `300` | Shorter local thinking HTTP timeout |
 
 ## Agent checklist — new operational knob
 
