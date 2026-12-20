@@ -77,7 +77,7 @@ php artisan env:install local    # scaffold .env from the local profile
 php artisan env:switch staging   # swap the active .env profile
 php artisan key:generate --force # rotate APP_KEY (previous key retired)
 php artisan migrate              # apply migrations
-php artisan jwt:secret           # generate JWT_SECRET
+php artisan jwt:secret           # unguarded; prefer env:install or guarded profile seeding
 php artisan pint                 # format PHP
 composer test                    # PHPUnit (sqlite in-memory)
 ```

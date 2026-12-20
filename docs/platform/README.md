@@ -19,7 +19,7 @@ Kernel and cross-cutting topics. Each entry is a brief; the deep dive holds the 
 
 | Brief | Topic | Deep dive |
 |-------|-------|-----------|
-| [environment.md](environment.md) | `.env` profiles, typed quoting, `env:curate` | [reference-environment.md](reference-environment.md) |
+| [environment.md](environment.md) | `.env` profiles, guarded writes, additive `env:curate`, explicit `--layout` | [reference-environment.md](reference-environment.md) |
 | [configuration-policy.md](configuration-policy.md) | Tier A/B/C, where a value may live | [reference-configuration-policy.md](reference-configuration-policy.md) |
 | [settings.md](settings.md) | `system_settings` registry, Settings UI | [reference-settings.md](reference-settings.md) |
 | [cache-policy.md](cache-policy.md) | Forever cache + explicit invalidation | — |
